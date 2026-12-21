@@ -1,0 +1,38 @@
+{
+  "type": "page",
+  "title": "Vessel 3 pressure",
+  "version": "1.0.0",
+  "state": { "initial": { "d": { "used": "waiting for the controller", "alert": false, "transmitters": "", "average": "", "never": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "plant://vessel/3", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "HARLOW RESINS · VESSEL 3 · THREE PRESSURE TRANSMITTERS · FEED CLOSES AT 8.0 BAR",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{d.used}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{d.alert ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{d.transmitters}}", "style": { "fontSize": 18, "color": "#334155" } },
+        { "type": "text", "text": "{{d.average}}", "style": { "fontSize": 14, "color": "#b45309" } },
+        { "type": "text", "text": "{{d.never}}", "style": { "fontSize": 14, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Stand-in: C drifts +1.2 bar",
+            "onTap": { "type": "tool", "tool": "sv.drift", "params": { "transmitter": "c", "tenths": 12 } } },
+          { "type": "button", "label": "Return C to the vote",
+            "onTap": { "type": "tool", "tool": "sv.return", "params": { "transmitter": "c" } } },
+          { "type": "button", "label": "Stand-in: B drifts +1.2 bar",
+            "onTap": { "type": "tool", "tool": "sv.drift", "params": { "transmitter": "b", "tenths": 12 } } },
+          { "type": "button", "label": "Reset",
+            "onTap": { "type": "tool", "tool": "sv.reset", "params": {} } }
+        ] },
+        { "type": "box", "width": 760,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "The middle reading is used · one that stays more than 0.5 bar away is voted out until a person returns it",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}
